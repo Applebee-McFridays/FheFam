@@ -1,0 +1,79 @@
+# ACE ATTRIBUTION 853am est july 19 2026- color way unknown
+# Canonical Specification: Quantitative Tontines & The 2020 SRB Shuffle
+---
+## CANON SPECIFICATION I: The Ackman-Style Quantitative Tontine
+### 1. Executive Summary & Core Philosophy
+The Ackman-Style Quantitative Tontine transitions historical "death-contingent" survivorship pools into a closed-loop, meritocratic capital engine. Rather than relying on physical mortality or casino-style house commission, the structure operates on **Performance Attrition**. "Death" is formally redefined as **End of Instance (EOI) Liquidation**. 
+Computational weight, earning potential, and pool equity are represented as **Hash**. At every Instance boundary, Hash is forfeited by low performers and concentrated strictly among elite survivors who demonstrate repeatable outperformance.
+---
+### 2. Mathematical Baseline & Regression Filtering
+The system measures member performance over a fixed epoch (e.g., 720-hour window) against the pool’s collective performance using standard linear regression and statistical parameters:
+* **Internal Mean ($\mu$) & Standard Deviation ($\sigma$)**:
+  $$\text{Survival Condition: } P_i > \mu + 0.84\sigma$$
+  Members must perform in the top 20th percentile ($Z \ge 0.84$) relative to the current pool distribution.
+* **Linear Regression Consistency ($R^2$) & Standard Error of the Estimate (SEE)**:
+  To eliminate high-variance gamblers (one-time volatility spikes), performance trajectories are fitted to a linear regression curve:
+  $$y_t = \beta_0 + \beta_1 t + \epsilon_t$$
+  - High $R^2$ values ensure outperformance is trend-based and consistent over time.
+  - Standard Error of the Estimate (SEE) penalizes anomalous spikes, prioritizing predictable, repeatable alpha over jackpot speculation.
+---
+### 3. The Attrition & Redistribution Mechanism
+At the End of Instance (EOI):
+1. **Instance Death (The 80% Purge)**: Members failing the $Z \ge 0.84$ threshold ($P_i \le \mu + 0.84\sigma$) are liquidated. Their active Hash is detached.
+2. **Asset Seizure**: Detached Hash is moved into a redistribution pool:
+   $$H_{\text{forfeited}} = \sum_{k \in \text{Bottom 80\%}} H_k$$
+3. **Pro-Rata Survivor Injection**: Forfeited Hash is distributed proportionally to top-20% survivors:
+   $$H_{n, \text{new}} = H_{n, \text{current}} + \left( \frac{H_n}{\sum_{j \in \text{Survivors}} H_j} \times H_{\text{forfeited}} \right)$$
+---
+### 4. Technical Specifications Summary
+| Parameter | Logic | Formulation / Threshold |
+| :--- | :--- | :--- |
+| **Survival Threshold** | Top 20% Volume & Regression Consistency | $P > \mu + 0.84\sigma \land R^2 \ge \text{Threshold}$ |
+| **Instance Epoch** | Fixed Time Horizon | Standardized Epoch (e.g., 720 Hours) |
+| **Death Event** | End of Instance (EOI) State Transition | Binary: `ACTIVE` or `LIQUIDATED` |
+| **Hash Redistribution** | Weighted Pro-Rata Porting to Survivors | $H_{\text{new}} = H_{\text{current}} + \Delta H_{\text{survivor}}$ |
+| **Hall Entry Immunity** | Preservation of Elite Status | Triggered at $X$ Consecutive Epochs or $> 3\sigma$ |
+---
+### 5. Hall of Fame (HOF) & "Resume Stake"
+To protect long-term capital stability and elite participants from single-epoch systemic shocks, the Hall of Fame (HOF) serves as an asset state-checkpoint.
+* **HOF Qualification**: Achieved by surviving $X$ consecutive Instances or recording a regression slope $> 3\sigma$ above the mean.
+* **The Benched State**: If an HOF member falls into the bottom 80% during an Instance, they undergo a "Benched" state rather than total Hash eradication.
+* **Resume Stake**: The HOF member may reactivate their historical Hash allocation by injecting capital or executing a designated "Proof of Work" (PoW) verification task, bypassing entry-level re-grinding.
+---
+### 6. The Tontine Paradox
+As the survivor set $N_{\text{survivors}}$ approaches 1, the Hash concentration creates exponential earning compounding relative to initial stake. The final "Omega Survivor" captures total operational Hash of the initial pool collective.
+---
+## CANON SPECIFICATION II: The 2020 SRB Shuffle
+### 1. Executive Summary & Raw Math Paradigm
+The **2020 SRB Shuffle** simplifies the Tontine model by stripping away regression slope filtering in favor of raw, high-velocity rank-order statistics. It is designed for maximum speed, total asset concentration, and real-time transparency.
+---
+### 2. The Three Pillars of the SRB Shuffle
+1. **The Baseline (Internal Mean $\mu$)**:
+   - Scores are tracked continuously in real-time.
+   - Absolute score history is ignored; survival depends strictly on relative rank-order position at EOI.
+2. **The 80% Cut (The Line of Death)**:
+   - Rank-order array indexed from $1$ to $N$.
+   - Hard cut at $P_{80}$. Bottom 80% of members are flagged as `STALE`.
+   - `STALE` members suffer instant Instance Death; earning Hash rights are unlinked.
+3. **The Shuffle & Port (Asset Redistribution)**:
+   - All unlinked Hash from `STALE` members is aggregated into $\sum H_{\text{stale}}$.
+   - $\sum H_{\text{stale}}$ is instantly ported into the survivor accounts (Top 20%), yielding an immediate $4\times$+ earning multiplier step-function per Instance.
+---
+### 3. SRB Shuffle Specifications Table
+| Phase | Statistical Metric | Core Action |
+| :--- | :--- | :--- |
+| **Active Instance** | Raw Performance Score | Real-time tracking across $N$ members |
+| **The Cut** | 80th Percentile Threshold | Rank isolation of Top 20% Survivors |
+| **The Shuffle** | $\sum H_{\text{stale}}$ Aggregation | Forfeiture of bottom 80% Hash |
+| **The Port** | Direct Hash Injection | Immediate porting of forfeited Hash to survivors |
+| **Hall Entry** | High Water Mark Preservation | Top 1% gain "Resume Stake" immunity |
+---
+### 4. Hall Entry: High Water Mark & Resume Stake
+In the 2020 SRB Shuffle, Hall Entry acts as a cold-storage anchor:
+* **High Water Mark Anchor**: Reaching the top 1% of any Shuffle seals the participant's peak Hash baseline into the HOF vault.
+* **Fail-Safe Resume**: Dropping into the bottom 80% in subsequent shuffles unlinks active epoch yields, but does not wipe the HOF Anchor.
+* **Resume Stake Action**: The member can re-stake at their last High Water Mark anchor point in the subsequent Instance rather than resetting to baseline 0.
+---
+### 5. Hash Velocity & Real-Time Line of Death
+* **Epoch Frequency**: Shuffle speed governs system volatility. Daily shuffles create hyper-intense competitive turnover; monthly shuffles allow long-term position adjustments.
+* **Rank-Order Visibility**: A public, real-time leaderboard displays the exact "Line of Death" cutoff, ensuring non-custodial, deterministic execution of the Shuffle.
